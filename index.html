@@ -161,7 +161,7 @@ body.dark #nav{background:rgba(13,26,20,.9)!important}
  <button data-tab="calendario" onclick="showTab('calendario')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendário</button>
  <button data-tab="relatorios" onclick="showTab('relatorios')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Relatórios</button>
  <button data-tab="diario" onclick="showTab('diario')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5z"/><path d="M9 3v18"/></svg>Diário</button>
- <button data-tab="config" onclick="showTab('config')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg>Config</button>
+ <button data-tab="config" onclick="showTab('config')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></svg>Config</button>
 </nav>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -279,7 +279,7 @@ function renderAll(){if(!user)return;
  const todays=S.habits.filter(x=>x.days.includes(dowSel));
  const doneCount=todays.filter(x=>x.done[selectedDate]).length;
  const pct=todays.length?Math.round(doneCount/todays.length*100):0;
- $("bar").style.width=pct+"%";$("pct").textContent=todays.length?`${doneCount} de ${todays.length} hábitos · ${pct}%`:"Nenhum hábito neste dia.";
+ $("bar").style.width=pct+"%";$("pct").textContent=todays.length?`${doneCount} de ${todays.length} hábitos · ${pct}%`:"0 de 0 hábitos · 0%";
  $("summary").textContent=todays.length?`${doneCount}/${todays.length} hábitos feitos`:"Dia livre por aqui 🌿";
  $("todayHabits").innerHTML=todays.length?todays.map(x=>`<div class="item ${x.done[selectedDate]?"done":""}"><div class="emoji">${x.emoji}</div><div class="grow"><div class="title">${x.name}</div><div class="muted">${x.time?"⏰ "+x.time:""} ${streak(x)?'<span class="streak">🔥 '+streak(x)+" dias</span>":""}</div></div><button class="check ${x.done[selectedDate]?"on":""}" onclick="toggleHabit('${x.id}')">✓</button></div>`).join(""):'<p class="muted">Toque em Hábitos e crie o primeiro 🌱</p>';
  const tasks=S.tasks.filter(t=>t.date===selectedDate);
@@ -490,4 +490,27 @@ window.renderAll=function(){
  _r();
 };})();
 </script>
+
+<style>
+body{font-size:14px}
+.wrap{padding:calc(10px + env(safe-area-inset-top)) 12px 84px!important;max-width:480px}
+h1{font-size:22px!important;margin:2px 0}h2{font-size:15px!important;margin:2px 0 6px}
+.card{padding:12px!important;margin:8px 0!important;border-radius:16px!important}
+.banner{padding:10px 12px!important;margin:8px 0!important;border-radius:16px!important}
+.banner h2{font-size:15px!important}.banner p{font-size:12px!important}
+.person{width:54px!important;height:54px!important}
+.day{background:#eef4f0!important;color:#33503f!important;padding:7px 2px!important;border-radius:12px!important;font-size:14px}
+body.dark .day{background:#1a3025!important;color:#cfe8d8!important}
+.day.sel{background:#16a34a!important;color:#fff!important}
+.day small{font-size:9.5px!important;letter-spacing:.04em}
+.progress{height:8px!important}
+input,select,textarea{padding:10px 11px!important;font-size:14px!important;border-radius:12px!important;margin:4px 0!important}
+button{padding:10px 12px!important;font-size:14px!important;border-radius:12px!important}
+#taskTime,#habitTime{font-size:16px!important;padding:10px!important}
+.item{padding:9px 10px!important;margin:6px 0!important;border-radius:13px!important}
+.title{font-size:14px!important}.muted{font-size:12px!important}
+#nav button{font-size:10px!important;padding:5px 1px!important}
+#nav svg{width:20px!important;height:20px!important}
+.chip{font-size:12px!important;padding:6px 9px!important}
+</style>
 </body></html>
