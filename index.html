@@ -436,4 +436,45 @@ document.addEventListener("touchend",e=>{if(!user||document.querySelector(".moda
  const nxt=cur+(dx<0?1:-1);if(nxt>=0&&nxt<tabs.length)showTab(tabs[nxt])},{passive:true});
 })();
 </script>
+
+<style>
+#presets,#emojis{max-height:132px;overflow-y:auto;padding:4px;border:1px solid #e3ede6;border-radius:14px;background:#f7fbf8}
+body.dark #presets,body.dark #emojis{background:#12241a;border-color:#23402f}
+.chip{padding:6px 9px!important;font-size:12.5px!important;margin:2.5px!important}
+.timebox{display:none!important}
+#habitTime,#taskTime{font-size:22px;font-weight:800;text-align:center;padding:13px;background:#eef6f1;cursor:pointer}
+.card{padding:13px!important}.banner{padding:11px 13px!important}
+.person{width:72px;height:72px}
+#appHead h1{font-size:24px}
+</style>
+<script>
+(function(){
+const shirts=["#0e9f6e","#2563eb","#7c3aed","#ea580c","#db2777","#d97706","#0891b2"];
+function nice(woman,shirt){const skin=woman?"#a9713f":"#c68642",hair=woman?"#241611":"#2b211c";
+ const back=woman?`<path d="M20 18c0-9 5-14 12-14s12 5 12 14l2 22H18Z" fill="${hair}"/>`:"";
+ const top=woman?`<path d="M19 24c-1-11 5-17 13-17s14 6 13 17c-3-6-7-8-13-8s-10 2-13 8Z" fill="${hair}"/>`
+ :`<path d="M19 23c-1-10 5-16 13-16s14 6 13 16c-3-6-7-8-13-8s-10 2-13 8Z" fill="${hair}"/>`;
+ return `<svg class="person" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.6)"/>${back}
+ <path d="M18 64c1-12 6-18 14-18s13 6 14 18Z" fill="${shirt}"/>
+ <path d="M20 52c-4 2-6 6-6 10l6 1c0-4 1-7 3-9Z" fill="${shirt}"/><path d="M44 52c4 2 6 6 6 10l-6 1c0-4-1-7-3-9Z" fill="${shirt}"/>
+ <rect x="28" y="38" width="8" height="9" rx="3" fill="${skin}"/>
+ <ellipse cx="32" cy="26" rx="12.5" ry="13.5" fill="${skin}"/>${top}
+ <circle cx="27.5" cy="27" r="1.7" fill="#1f2937"/><circle cx="36.5" cy="27" r="1.7" fill="#1f2937"/>
+ <path d="M25 23.5c1.5-1 3.5-1 5 0M34 23.5c1.5-1 3.5-1 5 0" stroke="${hair}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+ <path d="M28 33c2.5 2.2 5.5 2.2 8 0" stroke="#7c3f21" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+ <circle cx="23" cy="31.5" r="2.6" fill="#f9a8b8" opacity=".75"/><circle cx="41" cy="31.5" r="2.6" fill="#f9a8b8" opacity=".75"/>
+ <circle cx="32" cy="55" r="4.5" fill="rgba(255,255,255,.9)"/><path d="M32 58v-5M32 53c0-2.5-2-4-4.5-4 0 3 2 4.5 4.5 4ZM32 52c0-2.5 2-4 4.5-4 0 3-2 4.5-4.5 4Z" stroke="#0e9f6e" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>`}
+function paint(){if(typeof S==="undefined")return;const w=S.settings&&S.settings.person==="mulher";
+ document.querySelectorAll(".banner .art").forEach((el,i)=>el.innerHTML=nice(w,shirts[i%shirts.length]));
+ const h=document.getElementById("hero");if(h)h.innerHTML=nice(w,shirts[0])}
+const _r=window.renderAll;window.renderAll=function(){_r();paint()};
+const _s=window.showTab;window.showTab=function(tab){_s(tab);
+ const head=document.getElementById("appHead");if(head)head.style.display=tab==="hoje"?"flex":"none";paint()};
+// Meus hábitos antes do formulário
+const all=document.getElementById("allHabits");
+if(all){const listCard=all.closest(".card"),formCard=document.getElementById("presets").closest(".card");
+ if(listCard&&formCard)formCard.parentNode.insertBefore(listCard,formCard)}
+paint();
+})();
+</script>
 </body></html>
