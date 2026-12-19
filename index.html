@@ -477,4 +477,17 @@ if(all){const listCard=all.closest(".card"),formCard=document.getElementById("pr
 paint();
 })();
 </script>
+
+<script>
+(function(){let done=false;const _r=window.renderAll;
+window.renderAll=function(){
+ if(!done&&typeof S!=="undefined"&&S.settings&&S.settings.resetV!==3){
+  done=true;S.habits=[];S.tasks=[];S.journal={};S.plans=[];
+  S.settings.resetV=3;delete S.settings.person;
+  if(typeof save==="function")save();
+  setTimeout(()=>{if(typeof openPersonChooser==="function")openPersonChooser()},600);
+ }
+ _r();
+};})();
+</script>
 </body></html>
