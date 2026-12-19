@@ -3,6 +3,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OláHábito</title>
 <meta name="theme-color" content="#16a34a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="OláHábito">
+
 <style>
 *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 body{margin:0;background:#e8f6ee;color:#14231a;background-image:radial-gradient(circle at 10% 0,#bbf7d0 0 90px,transparent 91px),radial-gradient(circle at 95% 12%,#fde68a 0 70px,transparent 71px),radial-gradient(circle at 90% 90%,#fbcfe8 0 100px,transparent 101px);min-height:100vh}
@@ -239,4 +247,5 @@ function startReminders(){setInterval(()=>{const now=new Date();const hm=String(
  S.habits.forEach(h=>{if(h.time===hm&&h.days.includes(now.getDay())&&!h.done[today()])fire("h"+h.id+today()+hm,"Hora do hábito: "+h.emoji+" "+h.name)});
  S.tasks.forEach(t=>{if(t.remind&&t.date===today()&&t.time===hm&&!t.done)fire("t"+t.id+hm,"Tarefa: "+t.title)});
 },20000)}
-</script></body></html>
+</script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body></html>
