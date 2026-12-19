@@ -45,10 +45,47 @@ body.dark .notebook{background:repeating-linear-gradient(#1c2b21 0 30px,#33513d 
 .sos{background:#dc2626;color:#fff;width:100%;margin:8px 0}
 .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.calgrid .chip{text-align:center;margin:0;padding:10px 2px}
 
+
+/* === OláHábito Pro === */
+:root{--green:#0e9f6e;--green2:#0b7a55;--ink:#0f1f18;--radius:18px}
+body{background:#eef3f0;background-image:radial-gradient(600px 300px at 100% -5%,#c9f2dd,transparent 60%),radial-gradient(500px 260px at -10% 10%,#dbeafe,transparent 60%);color:var(--ink);-webkit-tap-highlight-color:transparent}
+body.dark{background:#0b1511;background-image:radial-gradient(600px 300px at 100% -5%,#123528,transparent 60%)}
+.wrap{max-width:520px;padding:14px 14px 96px}
+.card{border-radius:var(--radius);padding:14px;margin:10px 0;box-shadow:0 1px 2px rgba(15,31,24,.05),0 10px 28px -18px rgba(15,31,24,.35);border:1px solid rgba(15,31,24,.06);animation:rise .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+div[id^="tab-"]:not(.hidden){animation:tabIn .38s cubic-bezier(.22,1,.36,1) both}
+@keyframes tabIn{from{opacity:0;transform:translateY(8px) scale(.995)}to{opacity:1;transform:none}}
+h1{font-size:26px;letter-spacing:-.02em;line-height:1.15}h2{font-size:17px;letter-spacing:-.01em}
+button{position:relative;overflow:hidden;border-radius:13px;padding:11px 14px;font-size:15px;transition:transform .16s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,background .2s,filter .2s;will-change:transform}
+button:active{transform:scale(.94)}
+button:hover{filter:brightness(1.03)}
+.primary{background:linear-gradient(135deg,var(--green),var(--green2));box-shadow:0 10px 20px -10px rgba(14,159,110,.8)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+input,select,textarea{padding:11px 12px;border:1.5px solid #d7e0da;border-radius:13px;font-size:15px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 4px rgba(14,159,110,.15)}
+.banner{border-radius:20px;padding:12px 14px;margin:10px 0;gap:12px;box-shadow:0 14px 30px -18px rgba(15,31,24,.45)}
+.banner h2{font-size:17px}.banner p{font-size:13px}
+.banner .art{font-size:0;flex:0 0 auto;filter:none}
+.person{width:64px;height:64px;display:block;animation:floaty 3.6s ease-in-out infinite}
+.hero .person{width:58px;height:58px}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.item{padding:11px 12px;border-radius:15px;margin:7px 0;animation:rise .4s cubic-bezier(.22,1,.36,1) both;transition:transform .18s,opacity .25s}
+.item:active{transform:scale(.985)}
+.chip{padding:7px 11px;font-size:13.5px;transition:transform .16s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s}
+.chip:active{transform:scale(.92)}
+#nav{backdrop-filter:blur(14px);background:rgba(255,255,255,.88)!important;border-top:1px solid rgba(15,31,24,.07);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+body.dark #nav{background:rgba(13,26,20,.9)!important}
+#nav button{background:transparent;font-size:10.5px;padding:6px 2px;border-radius:12px;color:#5b6f64;display:flex;flex-direction:column;align-items:center;gap:2px}
+#nav button svg{width:21px;height:21px;transition:transform .25s cubic-bezier(.34,1.8,.64,1)}
+#nav button.sel{color:var(--green2);background:rgba(14,159,110,.12)}
+#nav button.sel svg{transform:translateY(-2px) scale(1.12)}
+.progress,.bar{transition:width .7s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="wrap">
 <section id="auth">
- <div class="hero">🌱🧑🏽</div><h1>OláHábito</h1><p class="muted">Seus hábitos, tarefas, planos e diário, só seus.</p>
+ <div class="hero"><svg class="person" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.55)"/><path d="M14 64c2-11 9-16 18-16s16 5 18 16Z" fill="#0e9f6e"/><circle cx="32" cy="27" r="13" fill="#c68642"/><path d="M17 26c-1-12 6-19 15-19s16 7 15 19c-4-7-9-9-15-9s-11 2-15 9Z" fill="#2b211c"/><circle cx="27.5" cy="28" r="1.6" fill="#1f2937"/><circle cx="36.5" cy="28" r="1.6" fill="#1f2937"/><path d="M28 34c2.5 2 5.5 2 8 0" stroke="#1f2937" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="23" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/><circle cx="41" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/></svg></div><h1>OláHábito</h1><p class="muted">Seus hábitos, tarefas, planos e diário, só seus.</p>
  <div class="card"><h2 id="authTitle">Entrar</h2>
  <input id="name" class="hidden" placeholder="Seu nome">
  <input id="email" type="email" placeholder="E-mail" autocomplete="email">
@@ -61,9 +98,9 @@ body.dark .notebook{background:repeating-linear-gradient(#1c2b21 0 30px,#33513d 
 </section>
 
 <section id="app" class="hidden">
- <div class="row"><div class="grow"><div class="muted" id="dateLabel"></div><h1 id="hello">Bom dia ☀️</h1><div class="muted" id="summary"></div></div><div class="hero" id="hero">🧑🏽</div></div>
+ <div class="row"><div class="grow"><div class="muted" id="dateLabel"></div><h1 id="hello">Bom dia ☀️</h1><div class="muted" id="summary"></div></div><div class="hero" id="hero"><svg class="person" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.55)"/><path d="M14 64c2-11 9-16 18-16s16 5 18 16Z" fill="#0e9f6e"/><circle cx="32" cy="27" r="13" fill="#c68642"/><path d="M17 26c-1-12 6-19 15-19s16 7 15 19c-4-7-9-9-15-9s-11 2-15 9Z" fill="#2b211c"/><circle cx="27.5" cy="28" r="1.6" fill="#1f2937"/><circle cx="36.5" cy="28" r="1.6" fill="#1f2937"/><path d="M28 34c2.5 2 5.5 2 8 0" stroke="#1f2937" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="23" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/><circle cx="41" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/></svg></div></div>
 
- <div id="tab-hoje"><div class="banner b-green"><div class="art" id="artHoje">🧑🏽🌱</div><div><h2>Seu dia, um passo de cada vez</h2><p>Marque, respire e continue.</p></div></div>
+ <div id="tab-hoje"><div class="banner b-green"><div class="art" id="artHoje"><svg class="person" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.55)"/><path d="M14 64c2-11 9-16 18-16s16 5 18 16Z" fill="#0e9f6e"/><circle cx="32" cy="27" r="13" fill="#c68642"/><path d="M17 26c-1-12 6-19 15-19s16 7 15 19c-4-7-9-9-15-9s-11 2-15 9Z" fill="#2b211c"/><circle cx="27.5" cy="28" r="1.6" fill="#1f2937"/><circle cx="36.5" cy="28" r="1.6" fill="#1f2937"/><path d="M28 34c2.5 2 5.5 2 8 0" stroke="#1f2937" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="23" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/><circle cx="41" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/></svg></div><div><h2>Seu dia, um passo de cada vez</h2><p>Marque, respire e continue.</p></div></div>
   <div class="card"><div class="week" id="week"></div><div style="height:12px"></div>
   <div class="progress"><div class="bar" id="bar" style="width:0%"></div></div><p class="muted" id="pct"></p></div>
   <div class="card"><h2>Hábitos do dia</h2><div id="todayHabits"></div></div>
@@ -76,7 +113,7 @@ body.dark .notebook{background:repeating-linear-gradient(#1c2b21 0 30px,#33513d 
    <button class="primary" onclick="addTask()">Adicionar tarefa</button></div>
  </div>
 
- <div id="tab-habitos" class="hidden"><div class="banner b-blue"><div class="art">👩🏽🔁</div><div><h2>Hábitos que viram rotina</h2><p>Escolha, ajuste o horário e repita.</p></div></div>
+ <div id="tab-habitos" class="hidden"><div class="banner b-blue"><div class="art"><svg class="person" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.55)"/><path d="M14 64c2-11 9-16 18-16s16 5 18 16Z" fill="#2563eb"/><circle cx="32" cy="27" r="13" fill="#a9713f"/><path d="M32 6c-11 0-17 8-17 19 0 9 3 15 3 22h7c-2-8-2-14 0-20 4 3 10 4 14 1 2 6 2 12 0 19h7c0-7 3-13 3-22C49 14 43 6 32 6Z" fill="#1f1712"/><circle cx="27.5" cy="28" r="1.6" fill="#1f2937"/><circle cx="36.5" cy="28" r="1.6" fill="#1f2937"/><path d="M28 34c2.5 2 5.5 2 8 0" stroke="#1f2937" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="23" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/><circle cx="41" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/></svg></div><div><h2>Hábitos que viram rotina</h2><p>Escolha, ajuste o horário e repita.</p></div></div>
   <div class="card"><h2>Novo hábito</h2><div id="presets"></div>
    <div class="row"><input id="habitEmoji" value="⭐" maxlength="4" style="flex:0 0 76px;text-align:center"><input id="habitName" placeholder="Nome do hábito"></div>
    <div id="emojis"></div>
@@ -89,22 +126,22 @@ body.dark .notebook{background:repeating-linear-gradient(#1c2b21 0 30px,#33513d 
    <button onclick="resetHabits()">Reiniciar todos os hábitos do zero</button></div>
  </div>
 
- <div id="tab-planos" class="hidden"><div class="banner b-purple"><div class="art">🧑🏻🗺️</div><div><h2>Planos dia a dia</h2><p>Um passo pequeno por dia, sem pressa.</p></div></div>
+ <div id="tab-planos" class="hidden"><div class="banner b-purple"><div class="art"><svg class="person" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.55)"/><path d="M14 64c2-11 9-16 18-16s16 5 18 16Z" fill="#7c3aed"/><circle cx="32" cy="27" r="13" fill="#f1c27d"/><path d="M17 26c-1-12 6-19 15-19s16 7 15 19c-4-7-9-9-15-9s-11 2-15 9Z" fill="#4a2f1d"/><circle cx="27.5" cy="28" r="1.6" fill="#1f2937"/><circle cx="36.5" cy="28" r="1.6" fill="#1f2937"/><path d="M28 34c2.5 2 5.5 2 8 0" stroke="#1f2937" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="23" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/><circle cx="41" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/></svg></div><div><h2>Planos dia a dia</h2><p>Um passo pequeno por dia, sem pressa.</p></div></div>
   <div class="card"><h2>Meus planos</h2><div id="myPlans"></div></div>
   <div class="card"><h2>Planos para começar</h2><div id="planLib"></div></div>
  </div>
 
- <div id="tab-calendario" class="hidden"><div class="banner b-orange"><div class="art">👩🏻📅</div><div><h2>Seu mês de relance</h2><p>Toque num dia pra ver os hábitos dele.</p></div></div><div class="card"><h2>Calendário</h2><input type="month" id="calMonth" onchange="renderCal()"><div id="cal"></div></div></div>
+ <div id="tab-calendario" class="hidden"><div class="banner b-orange"><div class="art"><svg class="person" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.55)"/><path d="M14 64c2-11 9-16 18-16s16 5 18 16Z" fill="#ea580c"/><circle cx="32" cy="27" r="13" fill="#f1c27d"/><path d="M32 6c-11 0-17 8-17 19 0 9 3 15 3 22h7c-2-8-2-14 0-20 4 3 10 4 14 1 2 6 2 12 0 19h7c0-7 3-13 3-22C49 14 43 6 32 6Z" fill="#6b4423"/><circle cx="27.5" cy="28" r="1.6" fill="#1f2937"/><circle cx="36.5" cy="28" r="1.6" fill="#1f2937"/><path d="M28 34c2.5 2 5.5 2 8 0" stroke="#1f2937" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="23" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/><circle cx="41" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/></svg></div><div><h2>Seu mês de relance</h2><p>Toque num dia pra ver os hábitos dele.</p></div></div><div class="card"><h2>Calendário</h2><input type="month" id="calMonth" onchange="renderCal()"><div id="cal"></div></div></div>
 
- <div id="tab-relatorios" class="hidden"><div class="banner b-pink"><div class="art">🧑🏽📊</div><div><h2>Seu progresso</h2><p>Cada dia marcado conta.</p></div></div><div class="card"><h2>Relatórios</h2><div id="report"></div></div></div>
+ <div id="tab-relatorios" class="hidden"><div class="banner b-pink"><div class="art"><svg class="person" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.55)"/><path d="M14 64c2-11 9-16 18-16s16 5 18 16Z" fill="#db2777"/><circle cx="32" cy="27" r="13" fill="#c68642"/><path d="M17 26c-1-12 6-19 15-19s16 7 15 19c-4-7-9-9-15-9s-11 2-15 9Z" fill="#111827"/><circle cx="27.5" cy="28" r="1.6" fill="#1f2937"/><circle cx="36.5" cy="28" r="1.6" fill="#1f2937"/><path d="M28 34c2.5 2 5.5 2 8 0" stroke="#1f2937" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="23" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/><circle cx="41" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/></svg></div><div><h2>Seu progresso</h2><p>Cada dia marcado conta.</p></div></div><div class="card"><h2>Relatórios</h2><div id="report"></div></div></div>
 
- <div id="tab-diario" class="hidden"><div class="banner b-orange"><div class="art">👩🏽✍️📓</div><div><h2>Diário</h2><p>Caneta no caderno, cabeça mais leve.</p></div></div><div class="card"><h2>Diário ✍️📓</h2>
+ <div id="tab-diario" class="hidden"><div class="banner b-orange"><div class="art"><svg class="person" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.55)"/><path d="M14 64c2-11 9-16 18-16s16 5 18 16Z" fill="#d97706"/><circle cx="32" cy="27" r="13" fill="#8d5524"/><path d="M32 6c-11 0-17 8-17 19 0 9 3 15 3 22h7c-2-8-2-14 0-20 4 3 10 4 14 1 2 6 2 12 0 19h7c0-7 3-13 3-22C49 14 43 6 32 6Z" fill="#111827"/><circle cx="27.5" cy="28" r="1.6" fill="#1f2937"/><circle cx="36.5" cy="28" r="1.6" fill="#1f2937"/><path d="M28 34c2.5 2 5.5 2 8 0" stroke="#1f2937" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="23" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/><circle cx="41" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/></svg></div><div><h2>Diário</h2><p>Caneta no caderno, cabeça mais leve.</p></div></div><div class="card"><h2>Diário ✍️📓</h2>
   <input type="date" id="journalDate" onchange="renderJournal()">
   <textarea class="notebook" id="journalText" placeholder="Como foi seu dia?"></textarea>
   <button class="primary" onclick="saveJournal()">Salvar</button>
   <button onclick="resetJournal()">Apagar todas as entradas</button></div></div>
 
- <div id="tab-config" class="hidden"><div class="banner b-blue"><div class="art">🧑🏻⚙️</div><div><h2>Do seu jeito</h2><p>Som, vibração e aparência.</p></div></div><div class="card"><h2>Configurações</h2>
+ <div id="tab-config" class="hidden"><div class="banner b-blue"><div class="art"><svg class="person" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.55)"/><path d="M14 64c2-11 9-16 18-16s16 5 18 16Z" fill="#0891b2"/><circle cx="32" cy="27" r="13" fill="#f1c27d"/><path d="M17 26c-1-12 6-19 15-19s16 7 15 19c-4-7-9-9-15-9s-11 2-15 9Z" fill="#374151"/><circle cx="27.5" cy="28" r="1.6" fill="#1f2937"/><circle cx="36.5" cy="28" r="1.6" fill="#1f2937"/><path d="M28 34c2.5 2 5.5 2 8 0" stroke="#1f2937" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="23" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/><circle cx="41" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/></svg></div><div><h2>Do seu jeito</h2><p>Som, vibração e aparência.</p></div></div><div class="card"><h2>Configurações</h2>
   <p id="who" class="muted"></p>
   <button class="primary" onclick="enableNotif()">Ativar notificações</button>
   <label class="muted">Som do lembrete</label>
@@ -118,13 +155,13 @@ body.dark .notebook{background:repeating-linear-gradient(#1c2b21 0 30px,#33513d 
 </div>
 
 <nav id="nav" class="hidden">
- <button data-tab="hoje" class="sel" onclick="showTab('hoje')">🏠<br>Hoje</button>
- <button data-tab="habitos" onclick="showTab('habitos')">🔁<br>Hábitos</button>
- <button data-tab="planos" onclick="showTab('planos')">🌱<br>Planos</button>
- <button data-tab="calendario" onclick="showTab('calendario')">📅<br>Calendário</button>
- <button data-tab="relatorios" onclick="showTab('relatorios')">📊<br>Relatórios</button>
- <button data-tab="diario" onclick="showTab('diario')">📓<br>Diário</button>
- <button data-tab="config" onclick="showTab('config')">⚙️<br>Config</button>
+ <button data-tab="hoje" class="sel" onclick="showTab('hoje')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Hoje</button>
+ <button data-tab="habitos" onclick="showTab('habitos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>Hábitos</button>
+ <button data-tab="planos" onclick="showTab('planos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-8"/><path d="M12 14C12 9 8 5 3 5c0 6 4 9 9 9Z"/><path d="M12 11c0-4 3-7 8-7 0 5-3 8-8 7Z"/></svg>Planos</button>
+ <button data-tab="calendario" onclick="showTab('calendario')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendário</button>
+ <button data-tab="relatorios" onclick="showTab('relatorios')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Relatórios</button>
+ <button data-tab="diario" onclick="showTab('diario')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5z"/><path d="M9 3v18"/></svg>Diário</button>
+ <button data-tab="config" onclick="showTab('config')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg>Config</button>
 </nav>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -228,10 +265,10 @@ function resetJournal(){if(confirm("Apagar todas as entradas do diário?")){S.jo
 
 function renderAll(){if(!user)return;
  document.body.classList.toggle("dark",!!S.settings.dark);
- $("soundSel").value=S.settings.sound||"sino";$("volSel").value=S.settings.volume||60;$("vibSel").checked=S.settings.vibrate!==false;$("artHoje").textContent=new Date().getDate()%2?"🧑🏽🌱":"👩🏽🌱";
+ $("soundSel").value=S.settings.sound||"sino";$("volSel").value=S.settings.volume||60;$("vibSel").checked=S.settings.vibrate!==false;$("artHoje").innerHTML=new Date().getDate()%2?`<svg class="person" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.55)"/><path d="M14 64c2-11 9-16 18-16s16 5 18 16Z" fill="#0e9f6e"/><circle cx="32" cy="27" r="13" fill="#c68642"/><path d="M17 26c-1-12 6-19 15-19s16 7 15 19c-4-7-9-9-15-9s-11 2-15 9Z" fill="#2b211c"/><circle cx="27.5" cy="28" r="1.6" fill="#1f2937"/><circle cx="36.5" cy="28" r="1.6" fill="#1f2937"/><path d="M28 34c2.5 2 5.5 2 8 0" stroke="#1f2937" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="23" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/><circle cx="41" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/></svg>`:`<svg class="person" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.55)"/><path d="M14 64c2-11 9-16 18-16s16 5 18 16Z" fill="#2563eb"/><circle cx="32" cy="27" r="13" fill="#a9713f"/><path d="M32 6c-11 0-17 8-17 19 0 9 3 15 3 22h7c-2-8-2-14 0-20 4 3 10 4 14 1 2 6 2 12 0 19h7c0-7 3-13 3-22C49 14 43 6 32 6Z" fill="#1f1712"/><circle cx="27.5" cy="28" r="1.6" fill="#1f2937"/><circle cx="36.5" cy="28" r="1.6" fill="#1f2937"/><path d="M28 34c2.5 2 5.5 2 8 0" stroke="#1f2937" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="23" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/><circle cx="41" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/></svg>`;
  const now=new Date(),h=now.getHours();
  $("hello").textContent=(h<12?"Bom dia ☀️":h<18?"Boa tarde 🌤️":"Boa noite 🌙")+(S.settings.name?", "+S.settings.name.split(" ")[0]:"");
- $("hero").textContent=now.getDate()%2?"🧑🏽":"👩🏽";
+ $("hero").innerHTML=now.getDate()%2?`<svg class="person" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.55)"/><path d="M14 64c2-11 9-16 18-16s16 5 18 16Z" fill="#0e9f6e"/><circle cx="32" cy="27" r="13" fill="#c68642"/><path d="M17 26c-1-12 6-19 15-19s16 7 15 19c-4-7-9-9-15-9s-11 2-15 9Z" fill="#2b211c"/><circle cx="27.5" cy="28" r="1.6" fill="#1f2937"/><circle cx="36.5" cy="28" r="1.6" fill="#1f2937"/><path d="M28 34c2.5 2 5.5 2 8 0" stroke="#1f2937" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="23" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/><circle cx="41" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/></svg>`:`<svg class="person" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.55)"/><path d="M14 64c2-11 9-16 18-16s16 5 18 16Z" fill="#2563eb"/><circle cx="32" cy="27" r="13" fill="#a9713f"/><path d="M32 6c-11 0-17 8-17 19 0 9 3 15 3 22h7c-2-8-2-14 0-20 4 3 10 4 14 1 2 6 2 12 0 19h7c0-7 3-13 3-22C49 14 43 6 32 6Z" fill="#1f1712"/><circle cx="27.5" cy="28" r="1.6" fill="#1f2937"/><circle cx="36.5" cy="28" r="1.6" fill="#1f2937"/><path d="M28 34c2.5 2 5.5 2 8 0" stroke="#1f2937" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="23" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/><circle cx="41" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/></svg>`;
  $("dateLabel").textContent=now.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
  $("who").textContent="Conta: "+(user.email||"");
  // week
@@ -277,4 +314,126 @@ function startReminders(){setInterval(()=>{const now=new Date();const hm=String(
  S.habits.forEach(h=>{if(h.time===hm&&h.days.includes(now.getDay())&&!h.done[today()])fire("h"+h.id+today()+hm,"Hora do hábito: "+h.emoji+" "+h.name)});
  S.tasks.forEach(t=>{if(t.remind&&t.date===today()&&t.time===hm&&!t.done)fire("t"+t.id+hm,"Tarefa: "+t.title)});
 },20000)}
-</script></body></html>
+</script><script>document.addEventListener("pointerdown",e=>{const b=e.target.closest("button,.chip");if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement("span");s.className="ripple";const d=Math.max(r.width,r.height);s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),600);if(navigator.vibrate)navigator.vibrate(8)});</script>
+<style>
+.modal{position:fixed;inset:0;background:rgba(10,25,18,.55);backdrop-filter:blur(6px);z-index:99;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal .box{background:#fff;color:#10281a;border-radius:24px;padding:20px;width:100%;max-width:380px;text-align:center;animation:rise .35s cubic-bezier(.22,1,.36,1) both;max-height:92vh;overflow:auto}
+body.dark .modal .box{background:#162b20;color:#e7f5ec}
+.pickrow{display:flex;gap:12px}.pick{flex:1;border:3px solid #e2e8f0;border-radius:20px;padding:14px 6px;background:#f8fafc;cursor:pointer;transition:transform .18s,border-color .2s}
+.pick:active{transform:scale(.95)}.pick.sel{border-color:#0e9f6e;background:#ecfdf5}.pick .person{width:96px;height:96px;margin:0 auto}
+.clockface{position:relative;width:250px;height:250px;margin:14px auto;border-radius:50%;background:#eef6f1;box-shadow:inset 0 0 0 2px #d7e8dd}
+body.dark .clockface{background:#0f241a}
+.clockface button{position:absolute;width:44px;height:44px;border-radius:50%;padding:0;background:transparent;font-size:16px;transform:translate(-50%,-50%)}
+.clockface button.sel{background:#0e9f6e;color:#fff}
+.hand{position:absolute;left:50%;top:50%;width:3px;height:92px;background:#0e9f6e;border-radius:3px;transform-origin:50% 0}
+.dotc{position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:#0e9f6e;transform:translate(-50%,-50%)}
+.bigtime{font-size:42px;font-weight:800;letter-spacing:1px}.bigtime input{width:74px;font-size:38px;text-align:center;padding:4px;border:0;background:#eef6f1}
+.pencil{flex:0 0 auto;width:42px;height:42px;border-radius:50%;padding:9px;background:#e8f6ee;color:#0b7a55}
+.pencil svg{width:100%;height:100%}
+.swatch{width:38px;height:38px;border-radius:50%;display:inline-block;margin:4px;cursor:pointer;border:3px solid transparent;transition:transform .15s}
+.swatch:active{transform:scale(.88)}.swatch.sel{border-color:#10281a;transform:scale(1.12)}
+</style>
+<script>
+(function(){
+const shirts=["#0e9f6e","#2563eb","#7c3aed","#ea580c","#db2777","#d97706","#0891b2","#0e9f6e"];
+function personSVG(woman,shirt){const skin=woman?"#a9713f":"#c68642",hair=woman?"#1f1712":"#2b211c";
+ const hp=woman?`<path d="M32 6c-11 0-17 8-17 19 0 9 3 15 3 22h7c-2-8-2-14 0-20 4 3 10 4 14 1 2 6 2 12 0 19h7c0-7 3-13 3-22C49 14 43 6 32 6Z" fill="${hair}"/>`:`<path d="M17 26c-1-12 6-19 15-19s16 7 15 19c-4-7-9-9-15-9s-11 2-15 9Z" fill="${hair}"/>`;
+ return `<svg class="person" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.55)"/><path d="M14 64c2-11 9-16 18-16s16 5 18 16Z" fill="${shirt}"/><circle cx="32" cy="27" r="13" fill="${skin}"/>${hp}<circle cx="27.5" cy="28" r="1.6" fill="#1f2937"/><circle cx="36.5" cy="28" r="1.6" fill="#1f2937"/><path d="M28 34c2.5 2 5.5 2 8 0" stroke="#1f2937" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="23" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/><circle cx="41" cy="32" r="2.4" fill="#f9a8b8" opacity=".7"/></svg>`}
+window.__personSVG=personSVG;
+function applyPerson(){const w=S.settings.person==="mulher";document.querySelectorAll(".banner .art").forEach((el,i)=>el.innerHTML=personSVG(w,shirts[i%shirts.length]));
+ document.querySelectorAll(".hero").forEach(el=>el.innerHTML=personSVG(w,shirts[0]))}
+let chooserShown=false;
+window.choosePerson=function(p){S.settings.person=p;save();const m=document.getElementById("personModal");if(m)m.remove();applyPerson();renderAll()};
+window.openPersonChooser=function(){if(document.getElementById("personModal"))return;
+ const d=document.createElement("div");d.className="modal";d.id="personModal";
+ d.innerHTML=`<div class="box"><h2 style="font-size:22px">Quem vai te acompanhar?</h2><p class="muted">Escolha seu personagem. Ele fica com você em todo o app.</p>
+ <div class="pickrow"><div class="pick" onclick="choosePerson('homem')">${personSVG(false,"#0e9f6e")}<b>Homem</b></div>
+ <div class="pick" onclick="choosePerson('mulher')">${personSVG(true,"#2563eb")}<b>Mulher</b></div></div></div>`;
+ document.body.appendChild(d)};
+// mais planos e hábitos prontos
+[["acordar","🌅","Acordar cedo",14,"Levante no mesmo horário, luz do sol logo cedo e nada de soneca."],
+["fumar","🚭","Parar de fumar",30,"Um dia de cada vez, troque o cigarro por água e uma volta no quarteirão."],
+["peso","🥗","Perder peso com calma",30,"Prato colorido, sem refrigerante e caminhada diária."],
+["ansiedade","🧘","Diminuir a ansiedade",21,"Respiração lenta 5 minutos, menos notícias e rotina de sono."],
+["dinheiro","💰","Guardar dinheiro",30,"Guarde um valor pequeno todo dia e anote cada gasto."],
+["dividas","🧾","Sair das dívidas",30,"Liste tudo, pague a menor primeiro e evite compra parcelada nova."],
+["casa","🧹","Casa organizada",14,"15 minutos por dia, um cantinho de cada vez."],
+["estudo","🎯","Estudar com foco",21,"25 minutos de foco, celular longe, pausa de 5."],
+["paciencia","💛","Mais paciência",14,"Respire antes de responder e escute até o fim."],
+["oracao","🙏","Orar e agradecer",21,"Comece e termine o dia agradecendo por 3 coisas."],
+["postura","🧍","Postura melhor",14,"Alongue o pescoço e as costas 3 vezes ao dia."],
+["pele","🧴","Cuidar da pele",21,"Protetor de manhã, limpar o rosto à noite."]]
+.forEach(p=>{if(!PLANS.some(x=>x.id===p[0]))PLANS.push({id:p[0],e:p[1],n:p[2],d:p[3],t:p[4]})});
+[["🛏️","Arrumar a cama"],["🧘","Respirar fundo"],["💌","Ligar pra família"],["🌟","Elogiar alguém"],["📝","Planejar o dia"],["🔍","Revisar o dia"],["🎸","Tocar instrumento"],["🗣️","Aprender idioma"],["🍎","Comer fruta"],["🚶","Caminhar 20 min"],["💧","2 litros de água"],["📵","Sem celular 1h"]]
+.forEach(p=>{if(!PRESETS.some(x=>x[1]===p[1]))PRESETS.push(p)});
+// cores do hábito
+let selColor="#0e9f6e",editingId=null;
+window.__selColor=()=>selColor;
+function injectBuilder(){const em=document.getElementById("emojis");if(!em||document.getElementById("colorPick"))return;
+ const d=document.createElement("div");d.id="colorPick";
+ d.innerHTML=`<label class="muted">Cor do hábito</label><div>${["#0e9f6e","#2563eb","#7c3aed","#db2777","#ea580c","#d97706","#0891b2","#dc2626","#65a30d","#0f766e","#9333ea","#475569"].map(c=>`<span class="swatch${c===selColor?" sel":""}" style="background:${c}" onclick="pickColor('${c}',this)"></span>`).join("")}</div>`;
+ em.after(d);
+ const cfg=document.querySelector("#tab-config .card");if(cfg&&!document.getElementById("trocarPerson")){
+  const b=document.createElement("button");b.id="trocarPerson";b.textContent="Trocar personagem (homem / mulher)";b.onclick=openPersonChooser;cfg.appendChild(b)}}
+window.pickColor=function(c,el){selColor=c;document.querySelectorAll(".swatch").forEach(s=>s.classList.toggle("sel",s===el))};
+// relógio
+let clockTarget=null,ckH=8,ckM=0,ckMode="h";
+window.openClock=function(id){clockTarget=document.getElementById(id);const v=(clockTarget.value||"08:00").split(":");ckH=+v[0];ckM=+v[1];ckMode="h";drawClock()};
+function drawClock(){let m=document.getElementById("clockModal");if(!m){m=document.createElement("div");m.className="modal";m.id="clockModal";document.body.appendChild(m)}
+ const vals=ckMode==="h"?[12,1,2,3,4,5,6,7,8,9,10,11]:[0,5,10,15,20,25,30,35,40,45,50,55];
+ const cur=ckMode==="h"?((ckH+11)%12)+1:Math.round(ckM/5)*5%60;
+ const ang=(ckMode==="h"?cur%12:cur/5)*30;
+ m.innerHTML=`<div class="box"><div class="bigtime"><input id="ckHi" type="number" min="0" max="23" value="${String(ckH).padStart(2,"0")}" onchange="ckSetH(this.value)">:<input id="ckMi" type="number" min="0" max="59" value="${String(ckM).padStart(2,"0")}" onchange="ckSetM(this.value)"></div>
+ <p class="muted">${ckMode==="h"?"Escolha a hora":"Agora os minutos"}</p>
+ <div class="clockface"><div class="hand" style="transform:rotate(${ang+180}deg)"></div><div class="dotc"></div>
+ ${vals.map((v,i)=>{const a=i*30*Math.PI/180,x=50+38*Math.sin(a),y=50-38*Math.cos(a);
+  return `<button class="${v===cur?"sel":""}" style="left:${x}%;top:${y}%" onclick="ckPick(${v})">${ckMode==="m"?String(v).padStart(2,"0"):v}</button>`}).join("")}</div>
+ ${ckMode==="h"?`<div class="row"><button class="${ckH<12?"primary":""}" onclick="ckAmpm(0)">Manhã (AM)</button><button class="${ckH>=12?"primary":""}" onclick="ckAmpm(1)">Tarde/Noite (PM)</button></div>`:""}
+ <div class="row" style="margin-top:12px"><button onclick="document.getElementById('clockModal').remove()">Cancelar</button>
+ <button class="primary" onclick="ckOk()">${ckMode==="h"?"Continuar":"Pronto"}</button></div></div>`}
+window.ckPick=function(v){if(ckMode==="h"){const pm=ckH>=12;ckH=(v%12)+(pm?12:0)}else ckM=v;drawClock()};
+window.ckAmpm=function(pm){ckH=(ckH%12)+(pm?12:0);drawClock()};
+window.ckSetH=function(v){ckH=Math.max(0,Math.min(23,+v||0));drawClock()};
+window.ckSetM=function(v){ckM=Math.max(0,Math.min(59,+v||0));drawClock()};
+window.ckOk=function(){if(ckMode==="h"){ckMode="m";drawClock();return}
+ clockTarget.value=String(ckH).padStart(2,"0")+":"+String(ckM).padStart(2,"0");
+ clockTarget.dispatchEvent(new Event("change"));document.getElementById("clockModal").remove()};
+// editar hábito
+window.editHabit=function(id){const h=S.habits.find(x=>x.id===id);if(!h)return;editingId=id;
+ document.getElementById("habitName").value=h.name;document.getElementById("habitEmoji").value=h.emoji||"⭐";
+ document.getElementById("habitTime").value=h.time||"08:00";selColor=h.color||"#0e9f6e";
+ pickDays=[...(h.days||[0,1,2,3,4,5,6])];pickDays.forEach(()=>{});
+ for(let i=0;i<7;i++){const el=document.getElementById("dp"+i);if(el)el.classList.toggle("sel",pickDays.includes(i))}
+ document.querySelectorAll(".swatch").forEach(s=>s.classList.toggle("sel",s.style.background&&rgbEq(s.style.background,selColor)));
+ showTab("habitos");window.scrollTo({top:0,behavior:"smooth"})};
+function rgbEq(rgb,hex){const n=parseInt(hex.slice(1),16);return rgb===`rgb(${n>>16&255}, ${n>>8&255}, ${n&255})`}
+const _add=window.addHabit;
+window.addHabit=function(){if(editingId){const h=S.habits.find(x=>x.id===editingId);const n=document.getElementById("habitName").value.trim();
+  if(!n)return alert("Dê um nome ao hábito");
+  Object.assign(h,{name:n,emoji:document.getElementById("habitEmoji").value||"⭐",time:document.getElementById("habitTime").value,days:pickDays.length?pickDays:[0,1,2,3,4,5,6],color:selColor});
+  editingId=null;document.getElementById("habitName").value="";save();renderAll();showTab("hoje");return}
+ _add();const h=S.habits[S.habits.length-1];if(h){h.color=selColor;save()}};
+// canetinha + cor + personagem após cada render
+const _render=window.renderAll;
+window.renderAll=function(){_render();if(!user)return;injectBuilder();applyPerson();
+ if(!S.settings.person&&!chooserShown){chooserShown=true;setTimeout(openPersonChooser,350)}
+ document.querySelectorAll(".item").forEach(it=>{const b=it.querySelector("[onclick*='toggleHabit']");if(!b||it.querySelector(".pencil"))return;
+  const m=b.getAttribute("onclick").match(/toggleHabit\('([^']+)'\)/);if(!m)return;
+  const h=S.habits.find(x=>x.id===m[1]);if(h&&h.color)it.style.boxShadow=`inset 5px 0 0 ${h.color}`;
+  const p=document.createElement("button");p.className="pencil";p.title="Editar";
+  p.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>`;
+  p.onclick=e=>{e.stopPropagation();editHabit(m[1])};it.appendChild(p)})};
+// tocar na hora abre o relógio
+document.addEventListener("click",e=>{if(e.target.id==="habitTime"||e.target.id==="taskTime"){e.preventDefault();openClock(e.target.id)}},true);
+// deslizar pros lados
+const tabs=["hoje","habitos","planos","calendario","relatorios","diario","config"];let tx=0,ty=0;
+document.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener("touchend",e=>{if(!user||document.querySelector(".modal"))return;
+ const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+ if(Math.abs(dx)<75||Math.abs(dx)<Math.abs(dy)*1.6)return;
+ if(e.target.closest("input,textarea,select,.clockface"))return;
+ const cur=tabs.findIndex(x=>!document.getElementById("tab-"+x).classList.contains("hidden"));
+ const nxt=cur+(dx<0?1:-1);if(nxt>=0&&nxt<tabs.length)showTab(tabs[nxt])},{passive:true});
+})();
+</script>
+</body></html>
