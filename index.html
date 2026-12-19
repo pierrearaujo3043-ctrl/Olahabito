@@ -513,4 +513,29 @@ button{padding:10px 12px!important;font-size:14px!important;border-radius:12px!i
 #nav svg{width:20px!important;height:20px!important}
 .chip{font-size:12px!important;padding:6px 9px!important}
 </style>
+
+<style>
+.swatch{width:34px!important;height:34px!important;margin:3px!important}
+#emojis .chip{padding:5px 8px!important;font-size:15px!important}
+#tab-config .card button{width:100%;margin:5px 0}
+#tab-config .card label{display:block;margin-top:8px}
+h1{font-size:20px!important}
+</style>
+<script>
+(function(){
+ const hello=document.getElementById("hello");
+ let head=hello?hello.closest(".row"):null;
+ if(head)head.id="appHead";
+ const gear='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></svg>Config';
+ const cfg=document.querySelector('#nav button[data-tab="config"]');
+ if(cfg)cfg.innerHTML=gear;
+ const _s=window.showTab;
+ window.showTab=function(tab){_s(tab);
+  if(head)head.style.display=tab==="hoje"?"flex":"none";
+  const c=document.querySelector('#nav button[data-tab="config"]');
+  if(c&&!c.innerHTML.includes('r="3.2"'))c.innerHTML=gear;
+ };
+ if(head)head.style.display="flex";
+})();
+</script>
 </body></html>
