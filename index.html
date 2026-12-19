@@ -538,4 +538,8 @@ h1{font-size:20px!important}
  if(head)head.style.display="flex";
 })();
 </script>
-</body></html>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()))}
+if(window.caches){caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)))}
+document.addEventListener('DOMContentLoaded',()=>{const w=document.getElementById('who');if(w)w.innerHTML+='<br><small>versão prévia 2</small>'});
+</script></body></html>
