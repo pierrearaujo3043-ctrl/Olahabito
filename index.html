@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OláHábito</title>
+<meta name="theme-color" content="#16a34a">
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{margin:0;background:#e8f6ee;color:#14231a;background-image:radial-gradient(circle at 10% 0,#bbf7d0 0 90px,transparent 91px),radial-gradient(circle at 95% 12%,#fde68a 0 70px,transparent 71px),radial-gradient(circle at 90% 90%,#fbcfe8 0 100px,transparent 101px);min-height:100vh}
+body.dark{background:#0d1f16;color:#e7f5ec;background-image:radial-gradient(circle at 10% 0,#14532d 0 90px,transparent 91px),radial-gradient(circle at 95% 12%,#713f12 0 70px,transparent 71px)}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 110px}
+.card{background:rgba(255,255,255,.94);border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+body.dark .card{background:rgba(22,43,32,.95)}
+h1{font-size:34px;margin:4px 0}h2{margin:6px 0 12px} .muted{opacity:.72}
+input,select,textarea{width:100%;padding:13px;border:2px solid #cbd5e1;border-radius:14px;margin:6px 0;font-size:16px;background:#fff;color:#111}
+button{border:0;border-radius:14px;padding:13px 16px;font-size:16px;font-weight:700;cursor:pointer;background:#e2e8f0;color:#14231a}
+.primary{background:#16a34a;color:#fff;width:100%;margin:6px 0}.google{background:#fff;border:2px solid #cbd5e1;width:100%;margin:6px 0}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.small{padding:8px 10px;font-size:14px}
+.chip{display:inline-block;padding:8px 11px;border-radius:999px;background:#dcfce7;margin:4px;cursor:pointer;font-weight:600;color:#14532d}
+.chip.sel{background:#16a34a;color:#fff}
+.item{display:flex;gap:12px;align-items:center;padding:13px;border-radius:16px;background:#f1f5f9;margin:9px 0;color:#14231a}
+.item.done{opacity:.55}.item.done .title{text-decoration:line-through}
+.emoji{font-size:28px}.title{font-weight:800}.grow{flex:1}
+.check{width:42px;height:42px;border-radius:50%;flex:0 0 42px;background:#fff;border:3px solid #16a34a;font-size:20px;color:#16a34a}
+.check.on{background:#16a34a;color:#fff}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);display:flex;justify-content:space-around;padding:9px 2px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(0,0,0,.12);z-index:5}
+nav button{background:transparent;font-size:12px;padding:6px 4px}nav button.sel{color:#16a34a}
+.hidden{display:none!important}.err{color:#dc2626;font-weight:700;min-height:20px}
+.progress{height:14px;background:#e2e8f0;border-radius:99px;overflow:hidden}.bar{height:100%;background:#16a34a;transition:.3s}
+.week{display:flex;gap:6px}.day{flex:1;text-align:center;padding:10px 2px;border-radius:14px;background:#14231a;color:#fff;font-weight:800;cursor:pointer}
+.day.sel{background:#16a34a}.day small{display:block;font-size:11px;opacity:.8}
+.hero{font-size:54px;text-align:right;line-height:1}
+textarea{min-height:150px}
+</style></head><body>
+<div class="wrap">
+<section id="auth">
+ <div class="hero">🌱🧑🏽</div><h1>OláHábito</h1><p class="muted">Seus hábitos, tarefas, planos e diário, só seus.</p>
+ <div class="card"><h2 id="authTitle">Entrar</h2>
+ <input id="name" class="hidden" placeholder="Seu nome">
+ <input id="email" type="email" placeholder="E-mail" autocomplete="email">
+ <input id="pass" type="password" placeholder="Senha (mínimo 6 letras/números)" autocomplete="current-password">
+ <div class="err" id="authErr"></div>
+ <button class="primary" id="authBtn" onclick="doAuth()">Entrar</button>
+ <button class="google" onclick="googleLogin()">Entrar com Google</button>
+ <div class="row"><button class="small" onclick="toggleAuth()" id="toggleBtn">Criar conta</button>
+ <button class="small" onclick="resetPass()">Esqueci a senha</button></div></div>
+</section>
+
+<section id="app" class="hidden">
+ <div class="row"><div class="grow"><div class="muted" id="dateLabel"></div><h1 id="hello">Bom dia ☀️</h1><div class="muted" id="summary"></div></div><div class="hero" id="hero">🧑🏽</div></div>
+
+ <div id="tab-hoje">
+  <div class="card"><div class="week" id="week"></div><div style="height:12px"></div>
+  <div class="progress"><div class="bar" id="bar" style="width:0%"></div></div><p class="muted" id="pct"></p></div>
+  <div class="card"><h2>Hábitos do dia</h2><div id="todayHabits"></div></div>
+  <div class="card"><h2>Tarefas do dia</h2><div id="todayTasks"></div>
+   <input id="taskTitle" placeholder="Adicionar tarefa...">
+   <div class="row"><input id="taskDate" type="date"><input id="taskTime" type="time"></div>
+   <label class="muted"><input type="checkbox" id="taskRemind" checked style="width:auto"> Lembrar nesse horário</label>
+   <button class="primary" onclick="addTask()">Adicionar tarefa</button></div>
+ </div>
+
+ <div id="tab-habitos" class="hidden">
+  <div class="card"><h2>Novo hábito</h2><div id="presets"></div>
+   <div class="row"><input id="habitEmoji" value="⭐" maxlength="4" style="flex:0 0 76px;text-align:center"><input id="habitName" placeholder="Nome do hábito"></div>
+   <div id="emojis"></div>
+   <label class="muted">Horário do lembrete</label><input id="habitTime" type="time" value="08:00">
+   <div id="daysPick"></div>
+   <button class="primary" onclick="addHabit()">Salvar hábito</button></div>
+  <div class="card"><h2>Meus hábitos</h2><div id="allHabits"></div>
+   <button onclick="resetHabits()">Reiniciar todos os hábitos do zero</button></div>
+ </div>
+
+ <div id="tab-planos" class="hidden">
+  <div class="card"><h2>Meus planos</h2><div id="myPlans"></div></div>
+  <div class="card"><h2>Planos para começar</h2><div id="planLib"></div></div>
+ </div>
+
+ <div id="tab-calendario" class="hidden"><div class="card"><h2>Calendário</h2><input type="month" id="calMonth" onchange="renderCal()"><div id="cal"></div></div></div>
+
+ <div id="tab-relatorios" class="hidden"><div class="card"><h2>Relatórios</h2><div id="report"></div></div></div>
+
+ <div id="tab-diario" class="hidden"><div class="card"><h2>Diário ✍️📓</h2>
+  <input type="date" id="journalDate" onchange="renderJournal()">
+  <textarea id="journalText" placeholder="Como foi seu dia?"></textarea>
+  <button class="primary" onclick="saveJournal()">Salvar</button>
+  <button onclick="resetJournal()">Apagar todas as entradas</button></div></div>
+
+ <div id="tab-config" class="hidden"><div class="card"><h2>Configurações</h2>
+  <p id="who" class="muted"></p>
+  <button class="primary" onclick="enableNotif()">Ativar notificações</button>
+  <label class="muted">Som do lembrete</label>
+  <select id="soundSel" onchange="setSound()"><option value="sino">🔔 Sino</option><option value="pop">🫧 Pop</option><option value="suave">🎵 Suave</option><option value="alarme">⏰ Alarme</option></select>
+  <button onclick="playSound()">Ouvir o som</button>
+  <div style="height:10px"></div><button onclick="toggleDark()">🌙 Modo escuro / claro</button>
+  <div style="height:10px"></div><button onclick="logout()">Sair da conta</button></div></div>
+</section>
+</div>
+
+<nav id="nav" class="hidden">
+ <button data-tab="hoje" class="sel" onclick="showTab('hoje')">🏠<br>Hoje</button>
+ <button data-tab="habitos" onclick="showTab('habitos')">🔁<br>Hábitos</button>
+ <button data-tab="planos" onclick="showTab('planos')">🌱<br>Planos</button>
+ <button data-tab="calendario" onclick="showTab('calendario')">📅<br>Calendário</button>
+ <button data-tab="relatorios" onclick="showTab('relatorios')">📊<br>Relatórios</button>
+ <button data-tab="diario" onclick="showTab('diario')">📓<br>Diário</button>
+ <button data-tab="config" onclick="showTab('config')">⚙️<br>Config</button>
+</nav>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyAOsMHcQNTjdoXtLMKrCL1BAcE6vCTBQQc",authDomain:"olahabito.firebaseapp.com",projectId:"olahabito",storageBucket:"olahabito.firebasestorage.app",messagingSenderId:"803599205210",appId:"1:803599205210:web:96d51eeb933d49b909a963"});
+const auth=firebase.auth(),db=firebase.firestore();
+let user=null,creating=false,selectedDate=fmt(new Date()),pickDays=[0,1,2,3,4,5,6];
+let S={habits:[],tasks:[],journal:{},plans:[],settings:{dark:false,sound:"sino",name:""}};
+const $=id=>document.getElementById(id);
+function fmt(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function today(){return fmt(new Date())} function uid(){return Date.now()+""+Math.random().toString(16).slice(2)}
+const PRESETS=[["💧","Beber água"],["🏃","Exercício"],["📚","Ler"],["🧘","Meditar"],["😴","Dormir cedo"],["🚶","Caminhar"],["🥗","Comer saudável"],["📵","Sem celular"],["🙏","Orar / agradecer"],["✍️","Escrever"],["🧹","Arrumar a casa"],["💊","Tomar remédio"],["🦷","Escovar os dentes"],["🎸","Praticar música"],["💻","Estudar"],["🚭","Sem fumar"],["🍺","Sem álcool"],["💰","Guardar dinheiro"]];
+const EMOJIS="⭐💧🏃📚🧘😴🚶🥗📵🙏✍️🧹💊🦷🎸💻🚭💰❤️🔥🌱☀️🌙🎯🏋️🚴🏊⚽🎨🧠💤📖";
+const PLANS=[
+{id:"sono",e:"😴",n:"Dormir melhor",d:21,t:"Desligue telas 1h antes, deite e acorde no mesmo horário, quarto escuro e fresco."},
+{id:"porn",e:"🛡️",n:"Ficar sem pornografia",d:30,t:"Apague gatilhos, quando vier a vontade saia do quarto, tome banho frio e fale com alguém de confiança."},
+{id:"celular",e:"📵",n:"Soltar o telefone",d:14,t:"Sem celular na primeira hora do dia, notificações desligadas e celular longe na hora de dormir."},
+{id:"exercicio",e:"🏃",n:"Começar a se exercitar",d:21,t:"20 minutos de movimento por dia, comece leve e aumente aos poucos."},
+{id:"leitura",e:"📚",n:"Ler todo dia",d:21,t:"10 páginas por dia, livro sempre por perto."},
+{id:"agua",e:"💧",n:"Beber mais água",d:14,t:"Um copo ao acordar e garrafa sempre junto."},
+{id:"ansiedade",e:"🧘",n:"Mente mais calma",d:21,t:"5 minutos de respiração lenta e uma pausa sem tela."},
+{id:"foco",e:"🎯",n:"Mais foco nos estudos/trabalho",d:21,t:"25 minutos focado, 5 de pausa, celular em outro cômodo."},
+{id:"acucar",e:"🍬",n:"Menos açúcar",d:21,t:"Troque refrigerante por água e deixe o doce só para depois do almoço."},
+{id:"acordar",e:"🌅",n:"Acordar cedo",d:21,t:"Alarme longe da cama e luz do sol logo ao levantar."},
+{id:"casa",e:"🧹",n:"Casa organizada",d:14,t:"15 minutos por dia, um cantinho de cada vez."},
+{id:"dinheiro",e:"💰",n:"Guardar dinheiro",d:30,t:"Anote tudo que gastar e guarde um valor fixo ao receber."}];
+
+function toggleAuth(){creating=!creating;$("name").classList.toggle("hidden",!creating);$("authTitle").textContent=creating?"Criar conta":"Entrar";$("authBtn").textContent=creating?"Criar minha conta":"Entrar";$("toggleBtn").textContent=creating?"Já tenho conta":"Criar conta"}
+function errMsg(e){const m={"auth/invalid-credential":"E-mail ou senha errados.","auth/email-already-in-use":"Esse e-mail já tem conta. Toque em Entrar.","auth/weak-password":"Senha fraca: use pelo menos 6 caracteres.","auth/invalid-email":"E-mail inválido.","auth/network-request-failed":"Sem internet ou domínio não autorizado no Firebase."};return m[e.code]||("Erro: "+e.message)}
+async function doAuth(){try{$("authErr").textContent="";
+ if(creating){const c=await auth.createUserWithEmailAndPassword($("email").value.trim(),$("pass").value);if($("name").value.trim())await c.user.updateProfile({displayName:$("name").value.trim()});}
+ else await auth.signInWithEmailAndPassword($("email").value.trim(),$("pass").value);
+}catch(e){$("authErr").textContent=errMsg(e)}}
+async function googleLogin(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){$("authErr").textContent=errMsg(e)}}
+async function resetPass(){if(!$("email").value.trim()){$("authErr").textContent="Digite seu e-mail primeiro.";return}
+ try{await auth.sendPasswordResetEmail($("email").value.trim());$("authErr").textContent="Enviamos o link para seu e-mail."}catch(e){$("authErr").textContent=errMsg(e)}}
+function logout(){auth.signOut()}
+
+auth.onAuthStateChanged(async u=>{user=u;
+ $("auth").classList.toggle("hidden",!!u);$("app").classList.toggle("hidden",!u);$("nav").classList.toggle("hidden",!u);
+ if(!u)return;
+ const ref=db.collection("users").doc(u.uid);
+ const snap=await ref.get();
+ if(snap.exists&&snap.data().data)S=Object.assign(S,snap.data().data);
+ else await ref.set({data:S});
+ if(u.displayName)S.settings.name=u.displayName;
+ initUI();renderAll();startReminders();
+});
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{if(user)db.collection("users").doc(user.uid).set({data:S})},400)}
+
+function initUI(){
+ $("presets").innerHTML=PRESETS.map(p=>`<span class="chip" onclick="preset('${p[0]}','${p[1]}')">${p[0]} ${p[1]}</span>`).join("");
+ $("emojis").innerHTML=[...EMOJIS].map(e=>`<span class="chip" onclick="document.getElementById('habitEmoji').value='${e}'">${e}</span>`).join("");
+ const dn=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+ $("daysPick").innerHTML=dn.map((d,i)=>`<span class="chip sel" id="dp${i}" onclick="toggleDay(${i})">${d}</span>`).join("");
+ $("taskDate").value=today();$("journalDate").value=today();$("calMonth").value=today().slice(0,7);
+ $("planLib").innerHTML=PLANS.map(p=>`<div class="item"><div class="emoji">${p.e}</div><div class="grow"><div class="title">${p.n}</div><div class="muted">${p.d} dias · ${p.t}</div></div><button class="small" onclick="startPlan('${p.id}')">Começar</button></div>`).join("");
+}
+function preset(e,n){$("habitEmoji").value=e;$("habitName").value=n}
+function toggleDay(i){pickDays=pickDays.includes(i)?pickDays.filter(x=>x!==i):[...pickDays,i];$("dp"+i).classList.toggle("sel")}
+function showTab(t){["hoje","habitos","planos","calendario","relatorios","diario","config"].forEach(x=>$("tab-"+x).classList.toggle("hidden",x!==t));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("sel",b.dataset.tab===t));renderAll()}
+
+function addHabit(){const n=$("habitName").value.trim();if(!n)return alert("Dê um nome ao hábito");
+ S.habits.push({id:uid(),name:n,emoji:$("habitEmoji").value||"⭐",time:$("habitTime").value,days:pickDays.length?pickDays:[0,1,2,3,4,5,6],done:{}});
+ $("habitName").value="";save();renderAll();showTab("hoje")}
+function toggleHabit(id){const h=S.habits.find(x=>x.id===id);h.done[selectedDate]=!h.done[selectedDate];save();renderAll()}
+function delHabit(id){if(confirm("Apagar este hábito?")){S.habits=S.habits.filter(x=>x.id!==id);save();renderAll()}}
+function resetHabits(){if(confirm("Reiniciar todos os hábitos do zero?")){S.habits.forEach(h=>h.done={});save();renderAll()}}
+function addTask(){const t=$("taskTitle").value.trim();if(!t)return;
+ S.tasks.push({id:uid(),title:t,date:$("taskDate").value||today(),time:$("taskTime").value,done:false,remind:$("taskRemind").checked});
+ $("taskTitle").value="";save();renderAll()}
+function toggleTask(id){const t=S.tasks.find(x=>x.id===id);t.done=!t.done;save();renderAll()}
+function delTask(id){S.tasks=S.tasks.filter(x=>x.id!==id);save();renderAll()}
+function startPlan(id){if(S.plans.some(p=>p.tpl===id))return alert("Você já está nesse plano");
+ S.plans.push({id:uid(),tpl:id,start:today(),done:{}});save();renderAll()}
+function togglePlanDay(id){const p=S.plans.find(x=>x.id===id);p.done[today()]=!p.done[today()];save();renderAll()}
+function delPlan(id){if(confirm("Cancelar e apagar este plano?")){S.plans=S.plans.filter(x=>x.id!==id);save();renderAll()}}
+function saveJournal(){S.journal[$("journalDate").value]=$("journalText").value;save();alert("Salvo 📓")}
+function renderJournal(){$("journalText").value=S.journal[$("journalDate").value]||""}
+function resetJournal(){if(confirm("Apagar todas as entradas do diário?")){S.journal={};save();renderJournal()}}
+
+function renderAll(){if(!user)return;
+ document.body.classList.toggle("dark",!!S.settings.dark);
+ $("soundSel").value=S.settings.sound||"sino";
+ const now=new Date(),h=now.getHours();
+ $("hello").textContent=(h<12?"Bom dia ☀️":h<18?"Boa tarde 🌤️":"Boa noite 🌙")+(S.settings.name?", "+S.settings.name.split(" ")[0]:"");
+ $("hero").textContent=now.getDate()%2?"🧑🏽":"👩🏽";
+ $("dateLabel").textContent=now.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+ $("who").textContent="Conta: "+(user.email||"");
+ // week
+ const base=new Date(selectedDate+"T12:00"),dow=(base.getDay()+6)%7,mon=new Date(base);mon.setDate(base.getDate()-dow);
+ $("week").innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const f=fmt(d);
+  return `<div class="day ${f===selectedDate?"sel":""}" onclick="selectedDate='${f}';renderAll()"><small>${["SEG","TER","QUA","QUI","SEX","SÁB","DOM"][i]}</small>${d.getDate()}</div>`}).join("");
+ const dowSel=new Date(selectedDate+"T12:00").getDay();
+ const todays=S.habits.filter(x=>x.days.includes(dowSel));
+ const doneCount=todays.filter(x=>x.done[selectedDate]).length;
+ const pct=todays.length?Math.round(doneCount/todays.length*100):0;
+ $("bar").style.width=pct+"%";$("pct").textContent=todays.length?`${doneCount} de ${todays.length} hábitos · ${pct}%`:"Nenhum hábito neste dia.";
+ $("summary").textContent=todays.length?`${doneCount}/${todays.length} hábitos feitos`:"Dia livre por aqui 🌿";
+ $("todayHabits").innerHTML=todays.length?todays.map(x=>`<div class="item ${x.done[selectedDate]?"done":""}"><div class="emoji">${x.emoji}</div><div class="grow"><div class="title">${x.name}</div><div class="muted">${x.time?"⏰ "+x.time:""}</div></div><button class="check ${x.done[selectedDate]?"on":""}" onclick="toggleHabit('${x.id}')">✓</button></div>`).join(""):'<p class="muted">Toque em Hábitos e crie o primeiro 🌱</p>';
+ const tasks=S.tasks.filter(t=>t.date===selectedDate);
+ $("todayTasks").innerHTML=tasks.length?tasks.map(t=>`<div class="item ${t.done?"done":""}"><div class="grow"><div class="title">${t.title}</div><div class="muted">${t.time?"⏰ "+t.time:""}</div></div><button class="check ${t.done?"on":""}" onclick="toggleTask('${t.id}')">✓</button><button class="small" onclick="delTask('${t.id}')">🗑️</button></div>`).join(""):'<p class="muted">Nenhuma tarefa neste dia.</p>';
+ $("allHabits").innerHTML=S.habits.length?S.habits.map(x=>`<div class="item"><div class="emoji">${x.emoji}</div><div class="grow"><div class="title">${x.name}</div><div class="muted">⏰ ${x.time||"sem horário"} · ${Object.values(x.done).filter(Boolean).length} dias feitos</div></div><button class="small" onclick="delHabit('${x.id}')">🗑️</button></div>`).join(""):'<p class="muted">Nenhum hábito ainda.</p>';
+ $("myPlans").innerHTML=S.plans.length?S.plans.map(p=>{const t=PLANS.find(x=>x.id===p.tpl);const dc=Object.values(p.done).filter(Boolean).length;
+  return `<div class="item"><div class="emoji">${t.e}</div><div class="grow"><div class="title">${t.n}</div><div class="muted">Dia ${Math.min(dc+ (p.done[today()]?0:1),t.d)} de ${t.d} · ${dc} dias marcados</div><div class="progress"><div class="bar" style="width:${Math.round(dc/t.d*100)}%"></div></div><div class="muted">${t.t}</div></div><button class="check ${p.done[today()]?"on":""}" onclick="togglePlanDay('${p.id}')">✓</button><button class="small" onclick="delPlan('${p.id}')">Cancelar</button></div>`}).join(""):'<p class="muted">Nenhum plano começado. Escolha um abaixo 🌱</p>';
+ renderCal();renderReport();renderJournal();
+}
+function renderCal(){const v=$("calMonth").value;if(!v)return;const[y,m]=v.split("-").map(Number);const last=new Date(y,m,0).getDate();let html="";
+ for(let d=1;d<=last;d++){const f=`${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+  const dow=new Date(f+"T12:00").getDay();const hs=S.habits.filter(x=>x.days.includes(dow));
+  const dc=hs.filter(x=>x.done[f]).length;
+  html+=`<span class="chip" onclick="selectedDate='${f}';showTab('hoje')">${d}${hs.length?` · ${dc}/${hs.length}`:""}</span>`}
+ $("cal").innerHTML=html}
+function renderReport(){const total=S.habits.reduce((a,h)=>a+Object.values(h.done).filter(Boolean).length,0);
+ $("report").innerHTML=`<p>🔁 <b>${S.habits.length}</b> hábitos</p><p>✅ <b>${total}</b> dias de hábito cumpridos no total</p><p>📝 <b>${S.tasks.filter(t=>t.done).length}</b> tarefas concluídas</p><p>🌱 <b>${S.plans.length}</b> planos em andamento</p><p>📓 <b>${Object.keys(S.journal).filter(k=>S.journal[k]).length}</b> dias de diário</p>`+
+ S.habits.map(h=>`<div class="item"><div class="emoji">${h.emoji}</div><div class="grow"><div class="title">${h.name}</div><div class="muted">${Object.values(h.done).filter(Boolean).length} dias feitos</div></div></div>`).join("")}
+
+function toggleDark(){S.settings.dark=!S.settings.dark;save();renderAll()}
+function setSound(){S.settings.sound=$("soundSel").value;save();playSound()}
+function playSound(){try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const notes={sino:[880,1320],pop:[520],suave:[523,659,784],alarme:[880,880,880,880]}[S.settings.sound||"sino"];
+ notes.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(ctx.destination);
+ g.gain.setValueAtTime(.25,ctx.currentTime+i*.22);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.22+.35);
+ o.start(ctx.currentTime+i*.22);o.stop(ctx.currentTime+i*.22+.4)});if(navigator.vibrate)navigator.vibrate(200)}catch(e){}}
+async function enableNotif(){if(!("Notification"in window))return alert("Este navegador não mostra notificações.");
+ const p=await Notification.requestPermission();alert(p==="granted"?"Notificações ativadas 🔔":"Permissão negada. Ative nas configurações do navegador.")}
+let reminded={};
+function startReminders(){setInterval(()=>{const now=new Date();const hm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+ const fire=(key,title)=>{if(reminded[key])return;reminded[key]=1;playSound();
+  if("Notification"in window&&Notification.permission==="granted")new Notification("OláHábito 🌱",{body:title});else alert("⏰ "+title)};
+ S.habits.forEach(h=>{if(h.time===hm&&h.days.includes(now.getDay())&&!h.done[today()])fire("h"+h.id+today()+hm,"Hora do hábito: "+h.emoji+" "+h.name)});
+ S.tasks.forEach(t=>{if(t.remind&&t.date===today()&&t.time===hm&&!t.done)fire("t"+t.id+hm,"Tarefa: "+t.title)});
+},20000)}
+</script></body></html>
