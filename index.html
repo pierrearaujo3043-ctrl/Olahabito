@@ -228,7 +228,7 @@ function resetJournal(){if(confirm("Apagar todas as entradas do diário?")){S.jo
 
 function renderAll(){if(!user)return;
  document.body.classList.toggle("dark",!!S.settings.dark);
- $("soundSel").value=S.settings.sound||"sino";$("volSel").value=S.settings.volume||60;$("vibSel").checked=S.settings.vibrate!==false;$("artHoje").textContent=now.getDate()%2?"🧑🏽🌱":"👩🏽🌱";
+ $("soundSel").value=S.settings.sound||"sino";$("volSel").value=S.settings.volume||60;$("vibSel").checked=S.settings.vibrate!==false;$("artHoje").textContent=new Date().getDate()%2?"🧑🏽🌱":"👩🏽🌱";
  const now=new Date(),h=now.getHours();
  $("hello").textContent=(h<12?"Bom dia ☀️":h<18?"Boa tarde 🌤️":"Boa noite 🌙")+(S.settings.name?", "+S.settings.name.split(" ")[0]:"");
  $("hero").textContent=now.getDate()%2?"🧑🏽":"👩🏽";
