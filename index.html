@@ -3,14 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OláHábito</title>
 <meta name="theme-color" content="#16a34a">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="OláHábito">
-
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 body{margin:0;background:#e8f6ee;color:#14231a;background-image:radial-gradient(circle at 10% 0,#bbf7d0 0 90px,transparent 91px),radial-gradient(circle at 95% 12%,#fde68a 0 70px,transparent 71px),radial-gradient(circle at 90% 90%,#fbcfe8 0 100px,transparent 101px);min-height:100vh}
@@ -38,6 +31,20 @@ nav button{background:transparent;font-size:12px;padding:6px 4px}nav button.sel{
 .day.sel{background:#16a34a}.day small{display:block;font-size:11px;opacity:.8}
 .hero{font-size:54px;text-align:right;line-height:1}
 textarea{min-height:150px}
+body{background-color:#dff3e4;background-image:radial-gradient(circle at 12% 8%,rgba(34,197,94,.35) 0 70px,transparent 71px),radial-gradient(circle at 88% 18%,rgba(250,204,21,.4) 0 55px,transparent 56px),radial-gradient(circle at 80% 85%,rgba(244,114,182,.28) 0 80px,transparent 81px),repeating-linear-gradient(45deg,rgba(22,163,74,.05) 0 14px,transparent 14px 28px)}
+body.dark{background-color:#0b1d13}
+.banner{border-radius:24px;padding:16px;margin:12px 0;color:#10281a;display:flex;align-items:center;gap:14px;box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.banner .art{font-size:56px;line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.12))}
+.banner h2{margin:0}.banner p{margin:4px 0 0;opacity:.8;font-weight:600}
+.b-green{background:linear-gradient(120deg,#bbf7d0,#fef9c3)}.b-blue{background:linear-gradient(120deg,#bae6fd,#dcfce7)}.b-pink{background:linear-gradient(120deg,#fbcfe8,#fef3c7)}.b-purple{background:linear-gradient(120deg,#ddd6fe,#bae6fd)}.b-orange{background:linear-gradient(120deg,#fed7aa,#fbcfe8)}
+.notebook{background:repeating-linear-gradient(#fffdf5 0 30px,#dbeafe 30px 31px);border-left:6px solid #fda4af}
+body.dark .notebook{background:repeating-linear-gradient(#1c2b21 0 30px,#33513d 30px 31px);color:#e7f5ec}
+.timebox{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:10px;margin:8px 0;color:#14532d}
+.timebox .row{margin:4px 0}.timebox button{padding:8px 4px;font-size:13px;background:#dcfce7;color:#14532d}
+.streak{background:#ffedd5;color:#9a3412;border-radius:999px;padding:3px 9px;font-weight:800;font-size:12px}
+.sos{background:#dc2626;color:#fff;width:100%;margin:8px 0}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.calgrid .chip{text-align:center;margin:0;padding:10px 2px}
+
 </style></head><body>
 <div class="wrap">
 <section id="auth">
@@ -56,49 +63,55 @@ textarea{min-height:150px}
 <section id="app" class="hidden">
  <div class="row"><div class="grow"><div class="muted" id="dateLabel"></div><h1 id="hello">Bom dia ☀️</h1><div class="muted" id="summary"></div></div><div class="hero" id="hero">🧑🏽</div></div>
 
- <div id="tab-hoje">
+ <div id="tab-hoje"><div class="banner b-green"><div class="art" id="artHoje">🧑🏽🌱</div><div><h2>Seu dia, um passo de cada vez</h2><p>Marque, respire e continue.</p></div></div>
   <div class="card"><div class="week" id="week"></div><div style="height:12px"></div>
   <div class="progress"><div class="bar" id="bar" style="width:0%"></div></div><p class="muted" id="pct"></p></div>
   <div class="card"><h2>Hábitos do dia</h2><div id="todayHabits"></div></div>
   <div class="card"><h2>Tarefas do dia</h2><div id="todayTasks"></div>
    <input id="taskTitle" placeholder="Adicionar tarefa...">
-   <div class="row"><input id="taskDate" type="date"><input id="taskTime" type="time"></div>
+   <div class="row"><input id="taskDate" type="date"><input id="taskTime" type="time"></div><div class="timebox"><b>⏰ Ajuste rápido</b> <span class="muted">(toque no horário pra digitar)</span>
+<div class="row"><button onclick="adjTime('taskTime',-300)">-5h</button><button onclick="adjTime('taskTime',-60)">-1h</button><button onclick="adjTime('taskTime',60)">+1h</button><button onclick="adjTime('taskTime',300)">+5h</button></div>
+<div class="row"><button onclick="adjTime('taskTime',-30)">-30m</button><button onclick="adjTime('taskTime',-5)">-5m</button><button onclick="adjTime('taskTime',-1)">-1m</button><button onclick="adjTime('taskTime',1)">+1m</button><button onclick="adjTime('taskTime',5)">+5m</button><button onclick="adjTime('taskTime',30)">+30m</button></div></div>
    <label class="muted"><input type="checkbox" id="taskRemind" checked style="width:auto"> Lembrar nesse horário</label>
    <button class="primary" onclick="addTask()">Adicionar tarefa</button></div>
  </div>
 
- <div id="tab-habitos" class="hidden">
+ <div id="tab-habitos" class="hidden"><div class="banner b-blue"><div class="art">👩🏽🔁</div><div><h2>Hábitos que viram rotina</h2><p>Escolha, ajuste o horário e repita.</p></div></div>
   <div class="card"><h2>Novo hábito</h2><div id="presets"></div>
    <div class="row"><input id="habitEmoji" value="⭐" maxlength="4" style="flex:0 0 76px;text-align:center"><input id="habitName" placeholder="Nome do hábito"></div>
    <div id="emojis"></div>
-   <label class="muted">Horário do lembrete</label><input id="habitTime" type="time" value="08:00">
+   <label class="muted">Horário do lembrete</label><input id="habitTime" type="time" value="08:00"><div class="timebox"><b>⏰ Ajuste rápido</b> <span class="muted">(toque no horário pra digitar)</span>
+<div class="row"><button onclick="adjTime('habitTime',-300)">-5h</button><button onclick="adjTime('habitTime',-60)">-1h</button><button onclick="adjTime('habitTime',60)">+1h</button><button onclick="adjTime('habitTime',300)">+5h</button></div>
+<div class="row"><button onclick="adjTime('habitTime',-30)">-30m</button><button onclick="adjTime('habitTime',-5)">-5m</button><button onclick="adjTime('habitTime',-1)">-1m</button><button onclick="adjTime('habitTime',1)">+1m</button><button onclick="adjTime('habitTime',5)">+5m</button><button onclick="adjTime('habitTime',30)">+30m</button></div></div>
    <div id="daysPick"></div>
    <button class="primary" onclick="addHabit()">Salvar hábito</button></div>
   <div class="card"><h2>Meus hábitos</h2><div id="allHabits"></div>
    <button onclick="resetHabits()">Reiniciar todos os hábitos do zero</button></div>
  </div>
 
- <div id="tab-planos" class="hidden">
+ <div id="tab-planos" class="hidden"><div class="banner b-purple"><div class="art">🧑🏻🗺️</div><div><h2>Planos dia a dia</h2><p>Um passo pequeno por dia, sem pressa.</p></div></div>
   <div class="card"><h2>Meus planos</h2><div id="myPlans"></div></div>
   <div class="card"><h2>Planos para começar</h2><div id="planLib"></div></div>
  </div>
 
- <div id="tab-calendario" class="hidden"><div class="card"><h2>Calendário</h2><input type="month" id="calMonth" onchange="renderCal()"><div id="cal"></div></div></div>
+ <div id="tab-calendario" class="hidden"><div class="banner b-orange"><div class="art">👩🏻📅</div><div><h2>Seu mês de relance</h2><p>Toque num dia pra ver os hábitos dele.</p></div></div><div class="card"><h2>Calendário</h2><input type="month" id="calMonth" onchange="renderCal()"><div id="cal"></div></div></div>
 
- <div id="tab-relatorios" class="hidden"><div class="card"><h2>Relatórios</h2><div id="report"></div></div></div>
+ <div id="tab-relatorios" class="hidden"><div class="banner b-pink"><div class="art">🧑🏽📊</div><div><h2>Seu progresso</h2><p>Cada dia marcado conta.</p></div></div><div class="card"><h2>Relatórios</h2><div id="report"></div></div></div>
 
- <div id="tab-diario" class="hidden"><div class="card"><h2>Diário ✍️📓</h2>
+ <div id="tab-diario" class="hidden"><div class="banner b-orange"><div class="art">👩🏽✍️📓</div><div><h2>Diário</h2><p>Caneta no caderno, cabeça mais leve.</p></div></div><div class="card"><h2>Diário ✍️📓</h2>
   <input type="date" id="journalDate" onchange="renderJournal()">
-  <textarea id="journalText" placeholder="Como foi seu dia?"></textarea>
+  <textarea class="notebook" id="journalText" placeholder="Como foi seu dia?"></textarea>
   <button class="primary" onclick="saveJournal()">Salvar</button>
   <button onclick="resetJournal()">Apagar todas as entradas</button></div></div>
 
- <div id="tab-config" class="hidden"><div class="card"><h2>Configurações</h2>
+ <div id="tab-config" class="hidden"><div class="banner b-blue"><div class="art">🧑🏻⚙️</div><div><h2>Do seu jeito</h2><p>Som, vibração e aparência.</p></div></div><div class="card"><h2>Configurações</h2>
   <p id="who" class="muted"></p>
   <button class="primary" onclick="enableNotif()">Ativar notificações</button>
   <label class="muted">Som do lembrete</label>
   <select id="soundSel" onchange="setSound()"><option value="sino">🔔 Sino</option><option value="pop">🫧 Pop</option><option value="suave">🎵 Suave</option><option value="alarme">⏰ Alarme</option></select>
   <button onclick="playSound()">Ouvir o som</button>
+  <label class="muted">Volume do lembrete</label><input type="range" id="volSel" min="5" max="100" value="60" onchange="setVol()">
+  <label class="muted"><input type="checkbox" id="vibSel" checked style="width:auto" onchange="setVib()"> Vibrar junto</label>
   <div style="height:10px"></div><button onclick="toggleDark()">🌙 Modo escuro / claro</button>
   <div style="height:10px"></div><button onclick="logout()">Sair da conta</button></div></div>
 </section>
@@ -125,8 +138,8 @@ let S={habits:[],tasks:[],journal:{},plans:[],settings:{dark:false,sound:"sino",
 const $=id=>document.getElementById(id);
 function fmt(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function today(){return fmt(new Date())} function uid(){return Date.now()+""+Math.random().toString(16).slice(2)}
-const PRESETS=[["💧","Beber água"],["🏃","Exercício"],["📚","Ler"],["🧘","Meditar"],["😴","Dormir cedo"],["🚶","Caminhar"],["🥗","Comer saudável"],["📵","Sem celular"],["🙏","Orar / agradecer"],["✍️","Escrever"],["🧹","Arrumar a casa"],["💊","Tomar remédio"],["🦷","Escovar os dentes"],["🎸","Praticar música"],["💻","Estudar"],["🚭","Sem fumar"],["🍺","Sem álcool"],["💰","Guardar dinheiro"]];
-const EMOJIS="⭐💧🏃📚🧘😴🚶🥗📵🙏✍️🧹💊🦷🎸💻🚭💰❤️🔥🌱☀️🌙🎯🏋️🚴🏊⚽🎨🧠💤📖";
+const PRESETS=[["💧","Beber água"],["🏃","Exercício"],["📚","Ler"],["🧘","Meditar"],["😴","Dormir cedo"],["🚶","Caminhar"],["🥗","Comer saudável"],["📵","Sem celular"],["🙏","Orar / agradecer"],["✍️","Escrever"],["🧹","Arrumar a casa"],["💊","Tomar remédio"],["🦷","Escovar os dentes"],["🎸","Praticar música"],["💻","Estudar"],["🚭","Sem fumar"],["🍺","Sem álcool"],["💰","Guardar dinheiro"],["🌅","Acordar cedo"],["🛏️","Arrumar a cama"],["🍎","Comer fruta"],["🚿","Banho frio"],["🧴","Skincare"],["📖","Estudar inglês"],["🎧","Ouvir podcast"],["🧎","Alongar"],["💌","Falar com a família"],["🌳","Tomar sol"],["🪥","Passar fio dental"],["🥤","Sem refrigerante"],["🍔","Sem fast-food"],["🎮","Menos jogos"],["📱","Redes sociais com limite"]];
+const EMOJIS="⭐💧🏃📚🧘😴🚶🥗📵🙏✍️🧹💊🦷🎸💻🚭💰❤️🔥🌱☀️🌙🎯🏋️🚴🏊⚽🎨🧠💤📖🌅🛏️🍎🚿🧴🎧🧎💌🌳🥤🎮📱🏠🚗✈️🎵⚽🏀🥊🧗🚴‍♀️🏊‍♀️🍳🥦🍓☕🧃";
 const PLANS=[
 {id:"sono",e:"😴",n:"Dormir melhor",d:21,t:"Desligue telas 1h antes, deite e acorde no mesmo horário, quarto escuro e fresco."},
 {id:"porn",e:"🛡️",n:"Ficar sem pornografia",d:30,t:"Apague gatilhos, quando vier a vontade saia do quarto, tome banho frio e fale com alguém de confiança."},
@@ -139,8 +152,25 @@ const PLANS=[
 {id:"acucar",e:"🍬",n:"Menos açúcar",d:21,t:"Troque refrigerante por água e deixe o doce só para depois do almoço."},
 {id:"acordar",e:"🌅",n:"Acordar cedo",d:21,t:"Alarme longe da cama e luz do sol logo ao levantar."},
 {id:"casa",e:"🧹",n:"Casa organizada",d:14,t:"15 minutos por dia, um cantinho de cada vez."},
-{id:"dinheiro",e:"💰",n:"Guardar dinheiro",d:30,t:"Anote tudo que gastar e guarde um valor fixo ao receber."}];
+{id:"dinheiro",e:"💰",n:"Guardar dinheiro",d:30,t:"Anote tudo que gastar e guarde um valor fixo ao receber."},
+{id:"porn2",e:"🛡️",n:"Sem pornografia: recomeço forte",d:30,t:"Gatilho identificado, ambiente limpo e SOS quando apertar."},
+{id:"ansiedade2",e:"🌬️",n:"Controlar a ansiedade",d:21,t:"Respiração 4-4-6, caminhada e menos cafeína."},
+{id:"ingles",e:"🇺🇸",n:"Inglês todo dia",d:30,t:"15 minutos: ouvir, repetir em voz alta e anotar 5 palavras."},
+{id:"postura",e:"🧍",n:"Postura e alongamento",d:14,t:"Alongue pescoço, costas e pernas por 10 minutos."},
+{id:"familia",e:"💌",n:"Mais perto da família",d:14,t:"Uma conversa de verdade por dia, sem celular na mão."},
+{id:"fe",e:"🙏",n:"Vida espiritual",d:21,t:"Oração, leitura e gratidão ao acordar."},
+{id:"pele",e:"🧴",n:"Cuidar da pele",d:21,t:"Lavar, hidratar e protetor solar todo dia."},
+{id:"semrefri",e:"🥤",n:"Sem refrigerante",d:21,t:"Água com gás e limão no lugar, um dia de cada vez."}];
 
+
+const STEPS=["Prepare o ambiente e deixe tudo fácil pra você.","Repita o passo de ontem, sem aumentar a dificuldade.","Anote o que te atrapalhou e ajuste uma coisinha.","Conte pra alguém de confiança como está indo.","Dia de caprichar: faça com calma e atenção total.","Se falhar hoje, só volte amanhã. Sem se punir.","Revise a semana e comemore cada dia marcado."];
+function planStep(p,t){const dc=Object.values(p.done).filter(Boolean).length;return "Passo de hoje: "+STEPS[dc%STEPS.length]+" "+t.t}
+function sos(){alert("Respira. 🌬️\n1. Levanta e sai desse lugar agora.\n2. Água gelada no rosto ou banho frio.\n3. 20 flexões ou uma volta na rua.\n4. Manda mensagem pra alguém de confiança.\nA vontade passa em poucos minutos. Você já venceu dias antes, vence esse também. 💪");playSound()}
+function streak(h){let s=0;const d=new Date();if(!h.done[fmt(d)])d.setDate(d.getDate()-1);while(h.done[fmt(d)]){s++;d.setDate(d.getDate()-1)}return s}
+function adjTime(id,min){const el=$(id);let v=el.value||"08:00";let[a,b]=v.split(":").map(Number);let tot=((a*60+b+min)%1440+1440)%1440;el.value=String(Math.floor(tot/60)).padStart(2,"0")+":"+String(tot%60).padStart(2,"0")}
+function setVol(){S.settings.volume=Number($("volSel").value);save();playSound()}
+function setVib(){S.settings.vibrate=$("vibSel").checked;save()}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 function toggleAuth(){creating=!creating;$("name").classList.toggle("hidden",!creating);$("authTitle").textContent=creating?"Criar conta":"Entrar";$("authBtn").textContent=creating?"Criar minha conta":"Entrar";$("toggleBtn").textContent=creating?"Já tenho conta":"Criar conta"}
 function errMsg(e){const m={"auth/invalid-credential":"E-mail ou senha errados.","auth/email-already-in-use":"Esse e-mail já tem conta. Toque em Entrar.","auth/weak-password":"Senha fraca: use pelo menos 6 caracteres.","auth/invalid-email":"E-mail inválido.","auth/network-request-failed":"Sem internet ou domínio não autorizado no Firebase."};return m[e.code]||("Erro: "+e.message)}
 async function doAuth(){try{$("authErr").textContent="";
@@ -198,7 +228,7 @@ function resetJournal(){if(confirm("Apagar todas as entradas do diário?")){S.jo
 
 function renderAll(){if(!user)return;
  document.body.classList.toggle("dark",!!S.settings.dark);
- $("soundSel").value=S.settings.sound||"sino";
+ $("soundSel").value=S.settings.sound||"sino";$("volSel").value=S.settings.volume||60;$("vibSel").checked=S.settings.vibrate!==false;$("artHoje").textContent=now.getDate()%2?"🧑🏽🌱":"👩🏽🌱";
  const now=new Date(),h=now.getHours();
  $("hello").textContent=(h<12?"Bom dia ☀️":h<18?"Boa tarde 🌤️":"Boa noite 🌙")+(S.settings.name?", "+S.settings.name.split(" ")[0]:"");
  $("hero").textContent=now.getDate()%2?"🧑🏽":"👩🏽";
@@ -214,12 +244,12 @@ function renderAll(){if(!user)return;
  const pct=todays.length?Math.round(doneCount/todays.length*100):0;
  $("bar").style.width=pct+"%";$("pct").textContent=todays.length?`${doneCount} de ${todays.length} hábitos · ${pct}%`:"Nenhum hábito neste dia.";
  $("summary").textContent=todays.length?`${doneCount}/${todays.length} hábitos feitos`:"Dia livre por aqui 🌿";
- $("todayHabits").innerHTML=todays.length?todays.map(x=>`<div class="item ${x.done[selectedDate]?"done":""}"><div class="emoji">${x.emoji}</div><div class="grow"><div class="title">${x.name}</div><div class="muted">${x.time?"⏰ "+x.time:""}</div></div><button class="check ${x.done[selectedDate]?"on":""}" onclick="toggleHabit('${x.id}')">✓</button></div>`).join(""):'<p class="muted">Toque em Hábitos e crie o primeiro 🌱</p>';
+ $("todayHabits").innerHTML=todays.length?todays.map(x=>`<div class="item ${x.done[selectedDate]?"done":""}"><div class="emoji">${x.emoji}</div><div class="grow"><div class="title">${x.name}</div><div class="muted">${x.time?"⏰ "+x.time:""} ${streak(x)?'<span class="streak">🔥 '+streak(x)+" dias</span>":""}</div></div><button class="check ${x.done[selectedDate]?"on":""}" onclick="toggleHabit('${x.id}')">✓</button></div>`).join(""):'<p class="muted">Toque em Hábitos e crie o primeiro 🌱</p>';
  const tasks=S.tasks.filter(t=>t.date===selectedDate);
  $("todayTasks").innerHTML=tasks.length?tasks.map(t=>`<div class="item ${t.done?"done":""}"><div class="grow"><div class="title">${t.title}</div><div class="muted">${t.time?"⏰ "+t.time:""}</div></div><button class="check ${t.done?"on":""}" onclick="toggleTask('${t.id}')">✓</button><button class="small" onclick="delTask('${t.id}')">🗑️</button></div>`).join(""):'<p class="muted">Nenhuma tarefa neste dia.</p>';
  $("allHabits").innerHTML=S.habits.length?S.habits.map(x=>`<div class="item"><div class="emoji">${x.emoji}</div><div class="grow"><div class="title">${x.name}</div><div class="muted">⏰ ${x.time||"sem horário"} · ${Object.values(x.done).filter(Boolean).length} dias feitos</div></div><button class="small" onclick="delHabit('${x.id}')">🗑️</button></div>`).join(""):'<p class="muted">Nenhum hábito ainda.</p>';
  $("myPlans").innerHTML=S.plans.length?S.plans.map(p=>{const t=PLANS.find(x=>x.id===p.tpl);const dc=Object.values(p.done).filter(Boolean).length;
-  return `<div class="item"><div class="emoji">${t.e}</div><div class="grow"><div class="title">${t.n}</div><div class="muted">Dia ${Math.min(dc+ (p.done[today()]?0:1),t.d)} de ${t.d} · ${dc} dias marcados</div><div class="progress"><div class="bar" style="width:${Math.round(dc/t.d*100)}%"></div></div><div class="muted">${t.t}</div></div><button class="check ${p.done[today()]?"on":""}" onclick="togglePlanDay('${p.id}')">✓</button><button class="small" onclick="delPlan('${p.id}')">Cancelar</button></div>`}).join(""):'<p class="muted">Nenhum plano começado. Escolha um abaixo 🌱</p>';
+  return `<div class="item"><div class="emoji">${t.e}</div><div class="grow"><div class="title">${t.n}</div><div class="muted">Dia ${Math.min(dc+ (p.done[today()]?0:1),t.d)} de ${t.d} · ${dc} dias marcados</div><div class="progress"><div class="bar" style="width:${Math.round(dc/t.d*100)}%"></div></div><div class="muted">${planStep(p,t)}</div>${t.id.startsWith("porn")?'<button class="sos" onclick="sos()">🆘 SOS: vontade forte agora</button>':""}</div><button class="check ${p.done[today()]?"on":""}" onclick="togglePlanDay('${p.id}')">✓</button><button class="small" onclick="delPlan('${p.id}')">Cancelar</button></div>`}).join(""):'<p class="muted">Nenhum plano começado. Escolha um abaixo 🌱</p>';
  renderCal();renderReport();renderJournal();
 }
 function renderCal(){const v=$("calMonth").value;if(!v)return;const[y,m]=v.split("-").map(Number);const last=new Date(y,m,0).getDate();let html="";
@@ -227,7 +257,7 @@ function renderCal(){const v=$("calMonth").value;if(!v)return;const[y,m]=v.split
   const dow=new Date(f+"T12:00").getDay();const hs=S.habits.filter(x=>x.days.includes(dow));
   const dc=hs.filter(x=>x.done[f]).length;
   html+=`<span class="chip" onclick="selectedDate='${f}';showTab('hoje')">${d}${hs.length?` · ${dc}/${hs.length}`:""}</span>`}
- $("cal").innerHTML=html}
+ $("cal").innerHTML='<div class="calgrid">'+html+"</div>"}
 function renderReport(){const total=S.habits.reduce((a,h)=>a+Object.values(h.done).filter(Boolean).length,0);
  $("report").innerHTML=`<p>🔁 <b>${S.habits.length}</b> hábitos</p><p>✅ <b>${total}</b> dias de hábito cumpridos no total</p><p>📝 <b>${S.tasks.filter(t=>t.done).length}</b> tarefas concluídas</p><p>🌱 <b>${S.plans.length}</b> planos em andamento</p><p>📓 <b>${Object.keys(S.journal).filter(k=>S.journal[k]).length}</b> dias de diário</p>`+
  S.habits.map(h=>`<div class="item"><div class="emoji">${h.emoji}</div><div class="grow"><div class="title">${h.name}</div><div class="muted">${Object.values(h.done).filter(Boolean).length} dias feitos</div></div></div>`).join("")}
@@ -236,8 +266,8 @@ function toggleDark(){S.settings.dark=!S.settings.dark;save();renderAll()}
 function setSound(){S.settings.sound=$("soundSel").value;save();playSound()}
 function playSound(){try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const notes={sino:[880,1320],pop:[520],suave:[523,659,784],alarme:[880,880,880,880]}[S.settings.sound||"sino"];
  notes.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(ctx.destination);
- g.gain.setValueAtTime(.25,ctx.currentTime+i*.22);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.22+.35);
- o.start(ctx.currentTime+i*.22);o.stop(ctx.currentTime+i*.22+.4)});if(navigator.vibrate)navigator.vibrate(200)}catch(e){}}
+ g.gain.setValueAtTime((S.settings.volume||60)/100*.5,ctx.currentTime+i*.22);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.22+.35);
+ o.start(ctx.currentTime+i*.22);o.stop(ctx.currentTime+i*.22+.4)});if(navigator.vibrate&&S.settings.vibrate!==false)navigator.vibrate([200,100,200])}catch(e){}}
 async function enableNotif(){if(!("Notification"in window))return alert("Este navegador não mostra notificações.");
  const p=await Notification.requestPermission();alert(p==="granted"?"Notificações ativadas 🔔":"Permissão negada. Ative nas configurações do navegador.")}
 let reminded={};
@@ -247,5 +277,4 @@ function startReminders(){setInterval(()=>{const now=new Date();const hm=String(
  S.habits.forEach(h=>{if(h.time===hm&&h.days.includes(now.getDay())&&!h.done[today()])fire("h"+h.id+today()+hm,"Hora do hábito: "+h.emoji+" "+h.name)});
  S.tasks.forEach(t=>{if(t.remind&&t.date===today()&&t.time===hm&&!t.done)fire("t"+t.id+hm,"Tarefa: "+t.title)});
 },20000)}
-</script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
-</body></html>
+</script></body></html>
